@@ -14,7 +14,7 @@ import ScanHistory from './pages/ScanHistory'
 
 function App() {
   return (
-    <BrowserRouter basename="/attacksim">
+    <BrowserRouter basename="/AttackSim">
       <Routes>
         <Route path="/" element={<Layout /> }>
           <Route index element={<Home />} />

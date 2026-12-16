@@ -16,7 +16,7 @@ const Home: React.FC = () => {
                         Learn web security by breaking real applications.
                     </h1>
                     <p className="hero-description">
-                        attacksim gives you intentionally vulnerable targets, an autonomous AI
+                        AttackSim gives you intentionally vulnerable targets, an autonomous AI
                         analyst, and clear evidence of every finding — so you can practice the
                         attack and understand the fix.
                     </p>
@@ -41,12 +41,12 @@ const Home: React.FC = () => {
                         <span className="panel-dot" />
                         <span className="panel-dot" />
                         <span className="panel-dot" />
-                        <span className="panel-title">attacksim / simple-login</span>
+                        <span className="panel-title">AttackSim / simple-login</span>
                     </div>
                     <div className="panel-body">
                         <p className="panel-line">
                             <span className="panel-prompt">$</span>
-                            <span>attacksim run --lab simple-login</span>
+                            <span>AttackSim run --lab simple-login</span>
                         </p>
                         <p className="panel-line panel-muted">
                             POST /login (testing input handling)

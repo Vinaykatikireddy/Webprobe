@@ -138,8 +138,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       localStorage.removeItem('user')
       setToken(null)
       setUser(null)
-      if (window.location.pathname !== '/attacksim/login') {
-        window.location.assign('/attacksim/login')
+      if (window.location.pathname !== '/AttackSim/login') {
+        window.location.assign('/AttackSim/login')
       }
     }
 
