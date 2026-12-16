@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -6,6 +6,8 @@ from api import attack, auth, dashboard, report, payload, lab
 from core.limiter import limiter
 from database import engine
 from models import base
+from database import get_db
+from sqlalchemy.orm import Session
 
 base.Base.metadata.create_all(bind=engine)
 
@@ -49,6 +51,12 @@ async def root():
 async def health_check():
     return {"status": "healthy"}
 
+@app.get("/health/db")
+def database_health(db: Session = Depends(get_db)):
+    return {
+        "database_connected": True,
+        "lab_count": db.query(base.Lab).count()
+    }
 
 if __name__ == "__main__":
     import uvicorn

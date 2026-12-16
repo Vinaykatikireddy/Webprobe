@@ -51,9 +51,9 @@ const Layout: React.FC = () => {
                 <img
                   className="brand-logo"
                   src={logoSvg}
-                  alt="AttackSim"
+                  alt="attacksim"
                 />
-                <span className="brand-name">AttackSim</span>
+                <span className="brand-name">attacksim</span>
               </Link>
             </div>
 
@@ -206,7 +206,7 @@ const Layout: React.FC = () => {
       <footer className="site-footer">
         <div className="footer-container footer-inner">
           <p className="footer-text">
-            AttackSim — AI-powered web application attack simulation. For educational use only.
+            attacksim — AI-powered web application attack simulation. For educational use only.
           </p>
           <span className="footer-note">Isolated training environment</span>
         </div>

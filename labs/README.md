@@ -1,4 +1,4 @@
-# AttackSim training labs
+# attacksim training labs
 
 These four apps are intentionally vulnerable training targets. They are separate
 Flask services, and each directory contains its own `Dockerfile`, `app.py`,

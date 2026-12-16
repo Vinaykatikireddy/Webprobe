@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AttackSim — Design system
+   attacksim — Design system
    A restrained, editorial take on a security training console.
    Palette: deep slate + signal blue, with a cool light counterpart.
    ========================================================================== */
@@ -880,6 +880,12 @@ ol {
   background: var(--color-danger-bg);
   border: 1px solid var(--color-danger-border);
   color: var(--color-danger);
+}
+
+.alert-warning {
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  color: var(--color-warning);
 }
 
 .alert-success {
@@ -1968,6 +1974,47 @@ html[data-theme="light"] .lab-complete-toggle.is-completed .lab-complete-box {
   margin: 0;
   max-height: 22rem;
   overflow-y: auto;
+}
+
+/* Floating control so long traces can jump back to the report actions. */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.scroll-top-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.scroll-top-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 576px) {
+  .scroll-top-btn {
+    right: 1rem;
+    bottom: 1rem;
+  }
 }
 
 /* ==========================================================================

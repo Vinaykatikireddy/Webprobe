@@ -24,7 +24,7 @@ class ReconService:
         self.session = requests.Session()
         self.session.headers.update(
             {
-                "User-Agent": "Neutrix-Analyst/1.0",
+                "User-Agent": "attacksim-Analyst/1.0",
                 "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
             }
         )

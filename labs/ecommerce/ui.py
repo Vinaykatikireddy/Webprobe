@@ -1,4 +1,4 @@
-"""Shared UI shell for the AttackSim training targets.
+"""Shared UI shell for the attacksim training targets.
 
 Each lab is deployed as its own Docker image, so this file is copied into each
 lab directory instead of being imported from a shared package.

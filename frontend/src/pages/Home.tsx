@@ -16,16 +16,16 @@ const Home: React.FC = () => {
                         Learn web security by breaking real applications.
                     </h1>
                     <p className="hero-description">
-                        AttackSim gives you intentionally vulnerable targets, an autonomous AI
+                        attacksim gives you intentionally vulnerable targets, an autonomous AI
                         analyst, and clear evidence of every finding — so you can practice the
                         attack and understand the fix.
                     </p>
                     <div className="hero-actions">
                         <Link
-                            to={isAuthenticated ? '/labs' : '/login'}
+                            to={isAuthenticated ? '/dashboard' : '/login'}
                             className="btn btn-primary btn-lg"
                         >
-                            Start with a lab
+                            Go to Dashboard
                         </Link>
                         <Link to="/labs" className="btn btn-outline btn-lg">
                             Browse labs
