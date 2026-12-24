@@ -9,7 +9,7 @@ The API follows RESTful principles with JSON as the primary data format. All end
 ### Base URL
 
 ```
-https://vinaykatikireddy.is-a.dev/AttackSim/api
+https://vinaykatikireddy.is-a.dev/WebprobeAI/api
 ```
 
 ### Authentication

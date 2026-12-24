@@ -72,9 +72,14 @@ const Dashboard: React.FC = () => {
                                 Welcome back, {dashboardData.username}. Here is where your recent work stands.
                             </p>
                         </div>
-                        <Link to="/labs" className="btn btn-primary btn-sm">
-                            Run a scan
-                        </Link>
+                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <Link to="/scanner" className="btn btn-primary btn-sm">
+                                Scan Website / Upload
+                            </Link>
+                            <Link to="/labs" className="btn btn-outline btn-sm">
+                                Browse Labs
+                            </Link>
+                        </div>
                     </div>
 
                     {/* Metrics Cards */}
@@ -133,6 +138,89 @@ const Dashboard: React.FC = () => {
                                     <p className="stat-value">{dashboardData.recent_reports.length}</p>
                                 </div>
                             </div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-card-inner">
+                                <div className="stat-icon-wrap bg-blue-subtle">
+                                    <svg className="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                                    </svg>
+                                </div>
+                                <div className="stat-info">
+                                    <p className="stat-label">Web &amp; Source Scans</p>
+                                    <p className="stat-value">{dashboardData.total_web_scans ?? 0}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="stat-card">
+                            <div className="stat-card-inner">
+                                <div className="stat-icon-wrap bg-blue-subtle">
+                                    <svg className="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                                    </svg>
+                                </div>
+                                <div className="stat-info">
+                                    <p className="stat-label">Web Findings</p>
+                                    <p className="stat-value">{dashboardData.web_findings_count ?? 0}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Recent Website & Source Scans */}
+                    <div className="card dashboard-section">
+                        <div className="card-header">
+                            <h2 className="card-title">Recent Website &amp; Source Scans</h2>
+                        </div>
+                        <div className="card-body" style={{ padding: 0 }}>
+                            <ul className="activity-list">
+                                {(dashboardData.recent_web_scans ?? []).length > 0 ? (
+                                    dashboardData.recent_web_scans.map((wscan: any) => (
+                                        <li key={wscan.id} className="activity-item">
+                                            <div className="activity-item-inner">
+                                                <div className="activity-main">
+                                                    <div className="activity-avatar-wrap">
+                                                        <div className="activity-avatar">
+                                                            <span className="avatar-initial">
+                                                                {wscan.target_type === 'upload' ? 'U' : 'W'}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="activity-details">
+                                                        <p className="activity-title">
+                                                            {wscan.target_url || wscan.source_name || `Scan #${wscan.id}`}
+                                                        </p>
+                                                        <p className="activity-subtitle">
+                                                            {wscan.target_type} · {wscan.total_issues ?? 0} findings
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="activity-actions">
+                                                    <span className={`badge ${wscan.status === 'completed' ? 'badge-success' : wscan.status === 'running' || wscan.status === 'queued' ? 'badge-warning' : wscan.status === 'cancelled' ? 'badge-neutral' : 'badge-danger'}`}>
+                                                        {wscan.status}
+                                                    </span>
+                                                    <Link
+                                                        to={`/web-scan/${wscan.id}`}
+                                                        className="btn btn-sm btn-outline"
+                                                    >
+                                                        View
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    ))
+                                ) : (
+                                    <li className="activity-empty">
+                                        No website or source scans yet
+                                    </li>
+                                )}
+                            </ul>
+                        </div>
+                        <div className="card-footer">
+                            <Link to="/scanner" className="link-arrow">
+                                Open Web Scanner →
+                            </Link>
                         </div>
                     </div>
 

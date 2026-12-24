@@ -20,6 +20,7 @@ const Layout: React.FC = () => {
   const navigationItems = [
     { path: '/', name: 'Home' },
     { path: '/dashboard', name: 'Dashboard' },
+    { path: '/scanner', name: 'Scanner' },
     { path: '/labs', name: 'Labs' },
     { path: '/profile', name: 'Profile' },
   ]
@@ -51,9 +52,9 @@ const Layout: React.FC = () => {
                 <img
                   className="brand-logo"
                   src={logoSvg}
-                  alt="AttackSim"
+                  alt="Webprobe ai"
                 />
-                <span className="brand-name">AttackSim</span>
+                <span className="brand-name">Webprobe ai</span>
               </Link>
             </div>
 
@@ -206,9 +207,9 @@ const Layout: React.FC = () => {
       <footer className="site-footer">
         <div className="footer-container footer-inner">
           <p className="footer-text">
-            AttackSim — AI-powered web application attack simulation. For educational use only.
+            Webprobe ai — Security and functional testing for any website, source archive, or practice lab.
           </p>
-          <span className="footer-note">Isolated training environment</span>
+          <span className="footer-note">Authorized testing only</span>
         </div>
       </footer>
     </div>

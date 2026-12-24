@@ -4,6 +4,7 @@ from database import get_db
 from models import base
 from schemas import scan as scan_schemas
 from core import security
+from services import web_scan_store as web_store
 
 router = APIRouter()
 
@@ -32,6 +33,21 @@ def get_dashboard(current_user: base.User = Depends(security.get_current_active_
         base.Scan.user_id == current_user.id
     ).order_by(base.Report.generated_at.desc()).limit(5).all()
 
+    # Website/source scans (security + functional testing)
+    total_web_scans = db.query(base.WebScan).filter(
+        base.WebScan.user_id == current_user.id
+    ).count()
+    completed_web_scans = db.query(base.WebScan).filter(
+        base.WebScan.user_id == current_user.id,
+        base.WebScan.status == "completed",
+    ).count()
+    web_findings_count = db.query(base.WebFinding).join(
+        base.WebScan, base.WebFinding.scan_id == base.WebScan.id
+    ).filter(base.WebScan.user_id == current_user.id).count()
+    recent_web_scans = db.query(base.WebScan).filter(
+        base.WebScan.user_id == current_user.id
+    ).order_by(base.WebScan.created_at.desc(), base.WebScan.id.desc()).limit(5).all()
+
     return {
         "user_id": current_user.id,
         "username": current_user.username,
@@ -39,6 +55,10 @@ def get_dashboard(current_user: base.User = Depends(security.get_current_active_
         "completed_scans": completed_scans,
         "completed_labs": completed_labs,
         "active_labs": len(active_labs),
+        "total_web_scans": total_web_scans,
+        "completed_web_scans": completed_web_scans,
+        "web_findings_count": web_findings_count,
+        "recent_web_scans": [web_store.serialize_web_scan(scan) for scan in recent_web_scans],
         "recent_scans": [
             {
                 "id": scan.id,

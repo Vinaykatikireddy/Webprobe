@@ -10,29 +10,29 @@ const Home: React.FC = () => {
                 <div className="hero-content">
                     <p className="hero-kicker">
                         <span className="status-dot" aria-hidden="true" />
-                        Live labs available
+                        Security &amp; functional testing
                     </p>
                     <h1 className="hero-title">
-                        Learn web security by breaking real applications.
+                        Test any website, archive, or practice lab with confidence.
                     </h1>
                     <p className="hero-description">
-                        AttackSim gives you intentionally vulnerable targets, an autonomous AI
-                        analyst, and clear evidence of every finding — so you can practice the
-                        attack and understand the fix.
+                        Webprobe ai runs passive security audits, functional health checks, and
+                        static source analysis on any website URL or uploaded file/folder — plus
+                        isolated practice labs with an autonomous AI analyst.
                     </p>
                     <div className="hero-actions">
                         <Link
-                            to={isAuthenticated ? '/dashboard' : '/login'}
+                            to={isAuthenticated ? '/scanner' : '/login'}
                             className="btn btn-primary btn-lg"
                         >
-                            Go to Dashboard
+                            {isAuthenticated ? 'Open Web Scanner' : 'Get Started'}
                         </Link>
                         <Link to="/labs" className="btn btn-outline btn-lg">
                             Browse labs
                         </Link>
                     </div>
                     <p className="hero-fineprint">
-                        No local setup. Runs against isolated training targets.
+                        Enter any URL, upload a ZIP/folder, or practice on isolated targets.
                     </p>
                 </div>
 
@@ -41,15 +41,15 @@ const Home: React.FC = () => {
                         <span className="panel-dot" />
                         <span className="panel-dot" />
                         <span className="panel-dot" />
-                        <span className="panel-title">AttackSim / simple-login</span>
+                        <span className="panel-title">Webprobe ai / web-scan</span>
                     </div>
                     <div className="panel-body">
                         <p className="panel-line">
                             <span className="panel-prompt">$</span>
-                            <span>AttackSim run --lab simple-login</span>
+                            <span>webprobe scan --target https://example.com</span>
                         </p>
                         <p className="panel-line panel-muted">
-                            POST /login (testing input handling)
+                            GET / (checking security headers &amp; functional health)
                         </p>
                         <p className="panel-line">
                             <span className="panel-status">✓</span>

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Text, Boolean, UniqueConstraint
+from sqlalchemy import Column, Integer, Float, String, DateTime, ForeignKey, Text, Boolean, UniqueConstraint
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from sqlalchemy.ext.declarative import declarative_base
@@ -141,3 +141,89 @@ class RevokedToken(Base):
     jti = Column(String(64), unique=True, index=True, nullable=False)
     expires_at = Column(DateTime(timezone=True), nullable=False)
     revoked_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class WebScan(Base):
+    """A security/functional scan against any website URL or an uploaded archive."""
+
+    __tablename__ = "web_scans"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    target_type = Column(String(20), nullable=False)  # website, upload
+    target_url = Column(String(2048), nullable=True)
+    source_name = Column(String(255), nullable=True)
+    status = Column(String(20), default="queued", nullable=False)  # queued, running, completed, failed, cancelled
+    progress = Column(Integer, default=0, nullable=False)
+    testing_modules = Column(Text, default='{"security": true, "functional": true}')
+    scan_config = Column(Text, default="{}")
+    pages_discovered = Column(Integer, default=0, nullable=False)
+    pages_tested = Column(Integer, default=0, nullable=False)
+    pages_skipped = Column(Integer, default=0, nullable=False)
+    total_issues = Column(Integer, default=0, nullable=False)
+    error_message = Column(Text, nullable=True)
+    started_at = Column(DateTime(timezone=True), nullable=True)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    user = relationship("User")
+    pages = relationship(
+        "WebScanPage",
+        back_populates="scan",
+        cascade="all, delete-orphan",
+        order_by="WebScanPage.id",
+    )
+    findings = relationship(
+        "WebFinding",
+        back_populates="scan",
+        cascade="all, delete-orphan",
+        order_by="WebFinding.id",
+    )
+
+
+class WebScanPage(Base):
+    """A single crawled page or uploaded source file belonging to a web scan."""
+
+    __tablename__ = "web_scan_pages"
+
+    id = Column(Integer, primary_key=True, index=True)
+    scan_id = Column(Integer, ForeignKey("web_scans.id", ondelete="CASCADE"), nullable=False, index=True)
+    page_url = Column(String(2048), nullable=False)
+    page_title = Column(String(512), nullable=True)
+    http_status = Column(Integer, nullable=True)
+    status = Column(String(20), default="pending", nullable=False)  # tested, failed, skipped
+    load_time_ms = Column(Integer, nullable=True)
+    issues_count = Column(Integer, default=0, nullable=False)
+    tested_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    scan = relationship("WebScan", back_populates="pages")
+    findings = relationship("WebFinding", back_populates="page")
+
+
+class WebFinding(Base):
+    """A security or functional finding discovered by a web scan."""
+
+    __tablename__ = "web_findings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    scan_id = Column(Integer, ForeignKey("web_scans.id", ondelete="CASCADE"), nullable=False, index=True)
+    page_id = Column(Integer, ForeignKey("web_scan_pages.id", ondelete="SET NULL"), nullable=True, index=True)
+    category = Column(String(30), nullable=False)  # security, functional
+    severity = Column(String(20), nullable=False)  # critical, high, medium, low, info
+    title = Column(String(512), nullable=False)
+    description = Column(Text, nullable=False)
+    affected_url = Column(String(2048), nullable=True)
+    element_selector = Column(String(512), nullable=True)
+    confidence = Column(Float, nullable=True)
+    detection_source = Column(String(50), default="deterministic", nullable=True)
+    probable_cause = Column(Text, nullable=True)
+    impact = Column(Text, nullable=True)
+    recommended_solution = Column(Text, nullable=True)
+    suggested_repair = Column(Text, nullable=True)
+    evidence = Column(Text, nullable=True)
+    status = Column(String(20), default="open", nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    scan = relationship("WebScan", back_populates="findings")
+    page = relationship("WebScanPage", back_populates="findings")

@@ -1,6 +1,6 @@
-# AI-Powered Web Application Attack Simulation Platform
+# Webprobe ai
 
-A full-stack educational cyber range that allows users to safely launch simulated attacks against intentionally vulnerable web applications.
+A full-stack security and functional testing platform that scans any website URL, uploaded source file/folder/ZIP archive, or isolated practice lab.
 
 ## Project Structure
 

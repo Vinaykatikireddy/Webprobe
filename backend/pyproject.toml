@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "attack-simulation-backend"
-version = "0.1.0"
-description = "Backend for AI-powered web application attack simulation platform"
+name = "webprobe-ai-backend"
+version = "0.2.0"
+description = "Backend for Webprobe ai — security and functional testing for any website, uploaded archives, and practice labs"
 authors = ["Vinay Katikireddy <vinaykatikireddy@hotmail.com>"]
 
 [tool.poetry.dependencies]
@@ -24,12 +24,12 @@ beautifulsoup4 = "^4.12.0"
 slowapi = "^0.1.9"
 setuptools = "^84.2.1"
 requests = "^2.34.2"
+httpx = "^0.27.0"
 psycopg = {extras = ["binary"], version = "^3.3.10"}
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.4.3"
 pytest-asyncio = "^0.21.1"
-httpx = "^0.27.0"
 black = "^23.12.1"
 flake8 = "^6.1.0"
 mypy = "^1.8.0"
