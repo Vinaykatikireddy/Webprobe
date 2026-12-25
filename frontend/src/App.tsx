@@ -16,7 +16,7 @@ import WebScanDetails from './pages/WebScanDetails'
 
 function App() {
   return (
-    <BrowserRouter basename="/WebProbeAI">
+    <BrowserRouter basename="/webprobe">
       <Routes>
         <Route path="/" element={<Layout /> }>
           <Route index element={<Home />} />
