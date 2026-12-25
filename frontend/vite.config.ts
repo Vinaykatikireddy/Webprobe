@@ -1,17 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "/WebProbe/",
+
+  base: '/webprobe/',
+
   server: {
     port: 3000,
     proxy: {
-      '/api': {
-        target: 'http://localhost:7860',
+      '/webprobe/api': {
+        target: 'http://127.0.0.1:7862',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
+        rewrite: (path) => path.replace(/^\/webprobe\/api/, ''),
       },
     },
   },
